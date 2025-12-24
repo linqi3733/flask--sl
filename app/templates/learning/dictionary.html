@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}手语词典 - SignLang Pro{% endblock %}
+{% block content %}
+<h1>手语词典</h1>
+<div class="row">
+    {% for word in words %}
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5>{{ word.word }}</h5>
+                <p class="text-secondary small">{{ word.description }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

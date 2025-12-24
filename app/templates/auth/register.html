@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}注册 - SignLang Pro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="glass-card p-5">
+            <h2 class="text-center mb-4" style="background: linear-gradient(135deg, var(--color-cyan), var(--color-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                <i class="bi bi-person-plus"></i> 用户注册
+            </h2>
+
+            <form method="POST" action="{{ url_for('auth.register') }}" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="username" class="form-label">用户名</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: var(--bg-secondary); border-color: var(--border-color); color: var(--text-secondary);">
+                            <i class="bi bi-person"></i>
+                        </span>
+                        <input type="text"
+                               class="form-control"
+                               id="username"
+                               name="username"
+                               placeholder="请输入用户名"
+                               required
+                               minlength="3"
+                               maxlength="20">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">邮箱</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: var(--bg-secondary); border-color: var(--border-color); color: var(--text-secondary);">
+                            <i class="bi bi-envelope"></i>
+                        </span>
+                        <input type="email"
+                               class="form-control"
+                               id="email"
+                               name="email"
+                               placeholder="请输入邮箱"
+                               required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">密码</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: var(--bg-secondary); border-color: var(--border-color); color: var(--text-secondary);">
+                            <i class="bi bi-lock"></i>
+                        </span>
+                        <input type="password"
+                               class="form-control"
+                               id="password"
+                               name="password"
+                               placeholder="请输入密码"
+                               required
+                               minlength="6">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="confirm_password" class="form-label">确认密码</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: var(--bg-secondary); border-color: var(--border-color); color: var(--text-secondary);">
+                            <i class="bi bi-lock-fill"></i>
+                        </span>
+                        <input type="password"
+                               class="form-control"
+                               id="confirm_password"
+                               name="confirm_password"
+                               placeholder="请再次输入密码"
+                               required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">
+                    <i class="bi bi-person-plus"></i> 注册
+                </button>
+
+                <div class="text-center">
+                    <p class="text-secondary mb-0">
+                        已有账号？
+                        <a href="{{ url_for('auth.login') }}" style="color: var(--color-cyan);">立即登录</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

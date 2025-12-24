@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}403 - 禁止访问{% endblock %}
+{% block content %}
+<div class="text-center" style="padding: 100px 0;">
+    <h1 style="font-size: 6rem; color: var(--color-yellow);">403</h1>
+    <h2>禁止访问</h2>
+    <p class="text-secondary">抱歉，您没有权限访问此页面</p>
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary mt-3">返回首页</a>
+</div>
+{% endblock %}

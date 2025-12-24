@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ word.word }} - SignLang Pro{% endblock %}
+{% block content %}
+<div class="glass-card p-4">
+    <h1>{{ word.word }}</h1>
+    {% if word.pinyin %}<p class="text-secondary">拼音: {{ word.pinyin }}</p>{% endif %}
+    <p>{{ word.description }}</p>
+    {% if word.usage_example %}<p><strong>使用示例:</strong> {{ word.usage_example }}</p>{% endif %}
+</div>
+{% endblock %}

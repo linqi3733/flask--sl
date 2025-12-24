@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - SignLang Pro{% endblock %}
+{% block content %}
+<div class="glass-card p-4">
+    <h1>{{ post.title }}</h1>
+    <div class="text-secondary mb-3">
+        作者: {{ post.author.username }} | 发布于: {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}
+    </div>
+    <div>{{ post.content }}</div>
+    <hr>
+    <h3>评论</h3>
+    {% for comment in comments %}
+    <div class="mb-3 p-3" style="border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+        <strong>{{ comment.author.username }}</strong>
+        <p>{{ comment.content }}</p>
+        <small class="text-secondary">{{ comment.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+    </div>
+    {% endfor %}
+    {% if current_user.is_authenticated %}
+    <form method="POST" action="{{ url_for('community.add_comment', id=post.id) }}">
+        <div class="mb-3">
+            <textarea name="content" class="form-control" rows="3" placeholder="写下你的评论..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">发表评论</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

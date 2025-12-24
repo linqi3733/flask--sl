@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}社区 - SignLang Pro{% endblock %}
+{% block content %}
+<h1>社区</h1>
+<a href="{{ url_for('community.create_post') }}" class="btn btn-primary mb-3">发布帖子</a>
+<div class="glass-card p-4">
+    {% for post in posts %}
+    <div class="mb-3 p-3" style="border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+        <h5><a href="{{ url_for('community.post_detail', id=post.id') }}">{{ post.title }}</a></h5>
+        <p class="text-secondary">{{ post.content[:150] }}...</p>
+        <small>作者: {{ post.author.username }} | 浏览: {{ post.views }}</small>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
